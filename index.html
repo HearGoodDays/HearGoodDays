@@ -267,6 +267,11 @@ footer.site{margin-top:72px;background:var(--green);color:#e6e2cf;padding:44px 0
 var SITE_URL = "https://heargooddays.github.io/HearGoodDays/";
 function epUrl(e){ return SITE_URL + "#/ep/" + e.id; }
 
+/* 訂閱頻道專用連結：帶 ?sub_confirmation=1，點擊後直接跳出
+   YouTube 訂閱確認，而不是只進到頻道影片頁。所有「訂閱頻道」
+   按鈕都用這個連結，不要改回一般頻道網址。 */
+var SUBSCRIBE_URL = "https://www.youtube.com/channel/UCzHc0w8MsoD5b0-i9DDHeAg?sub_confirmation=1";
+
 var PLATFORMS = [
   {key:"youtube", name:"YouTube",        desc:"橫式完整版影片，每週一、三、五早上 7:30 更新", url:"https://www.youtube.com/channel/UCzHc0w8MsoD5b0-i9DDHeAg", action:"前往頻道"},
   {key:"podcast", name:"Podcast",        desc:"SoundOn 收聽，早上 6:30 搶先聽",            url:"https://sndn.link/tingjianhaorizi", action:"前往節目首頁"},
@@ -486,7 +491,7 @@ function previewHTML(){
     + '<p class="line">'+linesHTML(u.question)+'</p>'
     + '<p class="intro">'+esc(u.intro)+'</p>'
     + '<p class="when">'+esc(whenText)+'</p>'
-    + '<div class="ep-actions"><a class="btn btn-gold" href="'+PLATFORMS[0].url+'?sub_confirmation=1" target="_blank" rel="noopener">訂閱頻道</a></div>'
+    + '<div class="ep-actions"><a class="btn btn-gold" href="'+SUBSCRIBE_URL+'" target="_blank" rel="noopener">訂閱頻道</a></div>'
     + '</div></div></section>';
 }
 
