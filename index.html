@@ -146,15 +146,16 @@ details.listen .listen-row{margin:4px 0 14px}
 .latest img{border-radius:10px;width:100%;aspect-ratio:16/9;object-fit:cover}
 .latest h2{font-size:clamp(24px,3vw,32px);line-height:1.45;margin:6px 0}
 .latest .core{font-family:"Noto Serif TC",serif;font-size:18px;color:var(--muted);margin-bottom:22px}
-.preview{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center;
-  background:var(--green);color:#fff9ed;border-radius:14px;padding:32px}
-.preview .kicker{color:var(--gold-soft)}
-.preview .meta{color:#cfd3bd}
-.preview h2{font-size:clamp(28px,3.4vw,38px);line-height:1.4;margin:4px 0 10px}
-.preview .line{font-family:"Noto Serif TC",serif;font-size:20px;color:var(--gold-soft);line-height:1.65;margin-bottom:12px}
-.preview .intro{color:#e6e2cf;font-size:16px;margin-bottom:20px}
+.preview{display:grid;grid-template-columns:400px 1fr;gap:36px;align-items:center;
+  background:var(--green);color:#fff9ed;border-radius:14px;padding:20px 28px}
+.preview .kicker{color:var(--gold-soft);display:inline-block;font-size:14px;line-height:1.5;margin-bottom:0}
+.preview .meta{color:#cfd3bd;display:inline-block;font-size:14px;line-height:1.5;margin-left:14px}
+.preview h2{font-size:28px;font-weight:900;line-height:1.4;margin:8px 0 10px}
+.preview .line{font-family:"Noto Serif TC",serif;font-size:18px;color:var(--gold-soft);line-height:1.65;margin-bottom:14px}
+.preview .intro{display:none}
 .preview .when{display:inline-block;border:1px solid var(--gold-soft);color:var(--gold-soft);
-  border-radius:999px;padding:7px 16px;font-size:15px;font-weight:700;margin-bottom:22px}
+  border-radius:999px;padding:5px 14px;font-size:15px;line-height:1.5;font-weight:700;margin-bottom:16px;max-width:100%}
+.preview .btn{padding:9px 20px;font-size:15px;min-height:40px}
 .preview-video{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:var(--green-deep)}
 .preview-video img{width:100%;height:100%;object-fit:cover}
 .preview .video-facade,.preview .video{margin:0;border-radius:10px}
@@ -204,6 +205,10 @@ footer.site{margin-top:72px;background:var(--green);color:#e6e2cf;padding:44px 0
   .hero-img::after{background:linear-gradient(0deg,var(--green) 0%,transparent 45%)}
   .grid,.cats,.platforms,.pillars,.quote-list,.sits{grid-template-columns:1fr}
   .latest,.preview{grid-template-columns:1fr;gap:22px;padding:22px}
+  .preview{gap:18px;padding:20px 22px}
+  .preview h2{font-size:24px;margin:6px 0 8px}
+  .preview .line{margin-bottom:12px}
+  .preview .when{margin-bottom:14px}
   .about-grid{grid-template-columns:1fr}
   .ep-hero{grid-template-columns:1fr;gap:24px}
   .ep-hero .cover{max-width:560px}
@@ -468,14 +473,19 @@ function previewHTML(){
       + '<span class="play">▶</span><span class="vt">播放預告</span></button></div>'
     : '<div class="preview-video">'
       + '<img src="'+u.img+'" alt="'+esc(u.imgAlt)+'" loading="lazy"></div>';
+  var dp=u.publishAt.slice(0,10).split("-"), tp=u.publishAt.slice(11,16).split(":");
+  var wk="日一二三四五六"[new Date(Date.UTC(+dp[0],+dp[1]-1,+dp[2])).getUTCDay()];
+  var hour=+tp[0];
+  var whenText=(+dp[1])+" 月 "+(+dp[2])+" 日 星期"+wk+" "
+    +(hour<12?"早上":hour<18?"下午":"晚上")+" "+(hour%12||12)+":"+tp[1]+" 上架";
   return '<section class="block wrap"><div class="preview">'
     + media
     + '<div class="preview-copy"><span class="kicker">下集預告</span>'
-    + '<p class="meta">'+epNo(u)+(u.author?' · '+esc(u.author)+' 著':'')+'</p>'
+    + '<p class="meta">'+epNo(u)+(u.author?'　'+esc(u.author)+' 著':'')+'</p>'
     + '<h2>'+esc(u.book)+'</h2>'
     + '<p class="line">'+linesHTML(u.question)+'</p>'
     + '<p class="intro">'+esc(u.intro)+'</p>'
-    + '<p class="when">'+(u.publishAt?'預計上架 · ':'')+esc(u.when.replace(/ 公開$/,""))+'</p>'
+    + '<p class="when">'+esc(whenText)+'</p>'
     + '<div class="ep-actions"><a class="btn btn-gold" href="'+PLATFORMS[0].url+'?sub_confirmation=1" target="_blank" rel="noopener">訂閱頻道</a></div>'
     + '</div></div></section>';
 }
