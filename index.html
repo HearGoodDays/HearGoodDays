@@ -90,11 +90,10 @@ section.block{padding-top:56px;padding-bottom:8px}
 details.listen{margin-top:20px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:6px 18px}
 details.listen summary{cursor:pointer;font-weight:700;font-size:16px;padding:10px 0;min-height:44px}
 details.listen .listen-row{margin:4px 0 14px}
-.article .end-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .qcard .row{flex-wrap:wrap}
 .qcard button,.qcard a{white-space:nowrap}
 .quote-band .from a{color:var(--gold-soft);text-decoration:none;font-weight:700;padding:6px 2px}
-.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .plat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;text-decoration:none}
 .plat:hover{border-color:var(--link)}
 .plat b{font-size:18px;display:block}
@@ -272,14 +271,20 @@ function epUrl(e){ return SITE_URL + "#/ep/" + e.id; }
    按鈕都用這個連結，不要改回一般頻道網址。 */
 var SUBSCRIBE_URL = "https://www.youtube.com/channel/UCzHc0w8MsoD5b0-i9DDHeAg?sub_confirmation=1";
 
+/* 統一連結組（共七個，順序固定）：首頁收聽平台區、頁尾、單集頁、
+   關於我們都用同一組，不要有的地方有、有的地方沒有。 */
 var PLATFORMS = [
-  {key:"youtube", name:"YouTube",        desc:"橫式完整版影片，每週一、三、五早上 7:30 更新", url:"https://www.youtube.com/channel/UCzHc0w8MsoD5b0-i9DDHeAg", action:"前往頻道"},
-  {key:"podcast", name:"Podcast",        desc:"SoundOn 收聽，早上 6:30 搶先聽",            url:"https://sndn.link/tingjianhaorizi", action:"前往節目首頁"},
-  {key:"apple", name:"Apple Podcasts", desc:"iPhone 上直接訂閱收聽",                    url:"https://podcasts.apple.com/tw/podcast/id6848688906", action:"前往節目首頁"},
-  {key:"spotify", name:"Spotify",        desc:"在 Spotify 追蹤節目",                      url:"https://open.spotify.com/show/44323DgLFa5u2gPnEicfLe", action:"前往節目首頁"},
-  {key:"facebook", name:"Facebook",       desc:"粉專直式完整版與日常分享",                  url:"https://www.facebook.com/profile.php?id=1557991127389450", action:"追蹤粉專"},
-  {key:"vocus", name:"方格子",          desc:"每集文稿文章，慢慢讀",                      url:"https://vocus.cc/salon/tingjianhaorizi", action:"前往方格子"}
+  {key:"youtube", name:"YouTube",        desc:"橫式完整版影片，每週一、三、五早上 7:30 更新", url:"https://www.youtube.com/channel/UCzHc0w8MsoD5b0-i9DDHeAg", action:"前往頻道", home:"YouTube 頻道"},
+  {key:"facebook", name:"Facebook",       desc:"粉專直式完整版與日常分享",                  url:"https://www.facebook.com/profile.php?id=1557991127389450", action:"追蹤粉專", home:"Facebook 粉專"},
+  {key:"website", name:"品牌網站",        desc:"好書全集、金句與最新一集，都在這裡",          url:"https://heargooddays.github.io/HearGoodDays/", action:"前往品牌網站", home:"品牌網站"},
+  {key:"podcast", name:"Podcast",        desc:"SoundOn 收聽，早上 6:30 搶先聽",            url:"https://sndn.link/tingjianhaorizi", action:"前往節目首頁", home:"Podcast 節目首頁"},
+  {key:"spotify", name:"Spotify",        desc:"在 Spotify 追蹤節目",                      url:"https://open.spotify.com/show/44323DgLFa5u2gPnEicfLe", action:"前往節目首頁", home:"Spotify 節目首頁"},
+  {key:"apple", name:"Apple Podcasts", desc:"iPhone 上直接訂閱收聽",                    url:"https://podcasts.apple.com/us/podcast/id6848688906", action:"前往節目首頁", home:"Apple Podcasts 節目首頁"},
+  {key:"vocus", name:"方格子",          desc:"每集文稿文章，慢慢讀",                      url:"https://vocus.cc/salon/tingjianhaorizi", action:"前往方格子", home:"方格子專欄"}
 ];
+function platformUrl(key){
+  return PLATFORMS.filter(function(p){return p.key===key;})[0].url;
+}
 
 var EPISODES = [
   {
@@ -451,8 +456,8 @@ function latestHTML(eps){
       + '<div><p class="meta">最新一集 · '+epNo(promoted)+' · '+esc(promoted.book)+(promoted.author?' · '+esc(promoted.author)+' 著':'')+' · '+fmtDate(d)+'</p>'
       + '<h2>'+linesHTML(promoted.question)+'</h2>'
       + '<p class="core">'+esc(promoted.intro)+'</p>'
-      + '<div class="ep-actions"><a class="btn btn-gold" href="'+PLATFORMS[0].url+'" target="_blank" rel="noopener">前往頻道觀看</a>'
-      + '<a class="btn btn-line" href="'+PLATFORMS[1].url+'" target="_blank" rel="noopener">Podcast 收聽</a></div></div></div></section>';
+      + '<div class="ep-actions"><a class="btn btn-gold" href="'+platformUrl("youtube")+'" target="_blank" rel="noopener">前往頻道觀看</a>'
+      + '<a class="btn btn-line" href="'+platformUrl("podcast")+'" target="_blank" rel="noopener">Podcast 收聽</a></div></div></div></section>';
   }
   return '<section class="block wrap"><div class="latest">'
     + '<img src="'+q.cover+'" alt="'+esc(q.coverAlt)+'">'
@@ -505,7 +510,7 @@ function viewHome(){
       return u.publishAt && new Date(u.publishAt).getTime() <= now && u.id > q.id;
     }).length > 0;
   var heroBtn = promoted
-    ? '<a class="btn btn-gold" href="'+PLATFORMS[0].url+'" target="_blank" rel="noopener">前往頻道</a>'
+    ? '<a class="btn btn-gold" href="'+platformUrl("youtube")+'" target="_blank" rel="noopener">前往頻道</a>'
     : '<a class="btn btn-gold" href="#/ep/'+q.id+'?play=1">聽最新一集</a>';
   /* 情境卡精選三張，依集數順序排 */
   var sits = eps.filter(function(e){return e.situation;}).slice(0,3)
@@ -618,19 +623,18 @@ function viewEpisode(id){
     + '<p style="margin-top:20px"><a class="btn btn-green" href="#/books">回到好書</a></p></div>';
   var prev=eps[idx-1], next=eps[idx+1];
   var same=eps.filter(function(x){return x.category===e.category && x.id!==e.id;});
-  /* 其他收聽平台：有單集直達網址才標「收聽本集」，只有節目首頁就照實標。
-     Facebook、方格子移到文末。 */
-  var listen = [{key:"youtube",name:"YouTube",url:"https://youtu.be/"+e.youtube,direct:true}]
-    .concat(PLATFORMS.slice(1,4).map(function(pl){
-      return {key:pl.key,name:pl.name,url:(e.links||{})[pl.key]||pl.url,
-              direct:!!(e.links||{})[pl.key]};
-    })).map(function(pl){
-      var label = pl.direct ? "收聽本集（"+pl.name+"）" : pl.name+" 節目首頁";
-      return '<a class="btn btn-line" href="'+pl.url+'" target="_blank" rel="noopener">'+esc(label)+'</a>';
-    }).join("");
-  var fb = PLATFORMS.filter(function(pl){return pl.key==="facebook";})[0];
-  var vocus = PLATFORMS.filter(function(pl){return pl.key==="vocus";})[0];
-  var vocusDirect = (e.links||{}).vocus;
+  /* 單集頁的統一連結組：本集 YouTube 直達，加上 PLATFORMS 七個平台
+     一個不少。有單集直達網址才標「收聽本集／閱讀文章」，只有首頁就照實標。 */
+  var listen = '<a class="btn btn-line" href="https://youtu.be/'+e.youtube
+    + '" target="_blank" rel="noopener">收聽本集（YouTube）</a>'
+    + PLATFORMS.map(function(pl){
+        var direct = (e.links||{})[pl.key];
+        var label = direct
+          ? (pl.key==="vocus" ? "閱讀文章（方格子）" : "收聽本集（"+pl.name+"）")
+          : pl.home;
+        return '<a class="btn btn-line" href="'+(direct||pl.url)
+          + '" target="_blank" rel="noopener">'+esc(label)+'</a>';
+      }).join("");
   return ''
   + '<div class="wrap ep-hero">'
   +   '<div><div class="video-facade" id="videoFacade">'
@@ -645,7 +649,7 @@ function viewEpisode(id){
   +   (e.situation?'<p class="sit" style="font-size:16px;font-weight:700;color:var(--link);margin:-14px 0 20px">'+esc(e.situation)+'</p>':'')
   +   '<div class="ep-actions"><a class="btn btn-gold" href="#article" data-scroll="article">'+esc(e.readLabel||"閱讀文章")+'</a>'
   +   '<button class="btn btn-line" data-copy="'+esc(e.book)+'｜'+esc(e.title)+'｜聽見好日子 '+epUrl(e)+'">複製連結</button></div>'
-  +   '<details class="listen"><summary>其他收聽平台</summary>'
+  +   '<details class="listen" open><summary>在各平台收聽與追蹤</summary>'
   +   '<div class="listen-row">'+listen+'</div></details>'
   +   '</div></div>'
   + '<article class="wrap article" id="article"><h2>這一集 慢慢讀</h2>'
@@ -654,10 +658,6 @@ function viewEpisode(id){
       }).join("")
   +   '<div class="quote-card"><p class="kicker">今天 留一句</p><p>'+quoteHTML(e)+'</p></div>'
   +   '<p style="color:var(--muted);font-size:15px">本文為「聽見好日子」原創說書整理，書名與作者如上；想深入閱讀，歡迎找原書來看。</p>'
-  +   '<div class="end-links">'
-  +   '<a class="btn btn-line" href="'+fb.url+'" target="_blank" rel="noopener">追蹤粉專</a>'
-  +   '<a class="btn btn-line" href="'+(vocusDirect||vocus.url)+'" target="_blank" rel="noopener">'
-  +   (vocusDirect ? "閱讀文章（方格子）" : "前往方格子")+'</a></div>'
   + '</article>'
   + '<div class="wrap ep-nav">'
   +   (prev?'<a href="#/ep/'+prev.id+'">← 上一集 '+esc(prev.book)+'</a>':'<span></span>')
