@@ -749,7 +749,7 @@ function route(){
   }
   if(params.play){
     var vf=document.getElementById("videoFacade");
-    if(vf) setTimeout(function(){ vf.scrollIntoView({behavior:"smooth",block:"center"}); },60);
+    if(vf) setTimeout(function(){ vf.scrollIntoView({behavior:"smooth",block:"center"}); var b=vf.querySelector("[data-video]"); if(b) b.click(); },60);
   }
 }
 window.addEventListener("hashchange",route);
