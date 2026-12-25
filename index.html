@@ -316,7 +316,9 @@ footer.site{margin-top:72px;background:var(--green);color:#e6e2cf;padding:44px 0
 .song-cover .song-play-trigger .play{display:block;width:auto;height:auto;box-shadow:none;background:none;font-size:19px;padding-left:2px}
 .song-mv .song-cover button.song-play-trigger{width:58px;height:58px;right:18px;bottom:18px}
 .song-mv .song-cover .song-play-trigger .play{font-size:23px}
-.song-library{padding-top:32px}
+.song-library{padding-top:32px;scroll-margin-top:150px}
+.song-card-links{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto}.song-card-links .go{white-space:nowrap}
+@media(min-width:821px){#songLibrary{scroll-margin-top:95px}}
 .song-library-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:12px}
 .song-library-head h2{font-size:29px;margin:3px 0}
 .song-library-head .song-count{margin:0 0 7px;white-space:nowrap}
@@ -985,7 +987,7 @@ function gudieBrandHTML(){
   + '<a class="gudie-first-song" href="https://youtu.be/gfCjJhsz4lE" target="_blank" rel="noopener">'
   + '<img src="assets/649a626dd04dd3fb.webp" alt="孤獨國 第一首歌曲原始 YouTube 封面" loading="lazy">'
   + '<div><span class="gudie-first-label">創作起點 · 第一首歌</span><h3>孤獨國</h3><span class="gudie-first-link">觀看原始作品 →</span></div></a>'
-  + '<a class="btn btn-green gudie-cta" href="#/songs">聆聽孤蝶的原創作品</a></div></section>';
+  + '<a class="btn btn-green gudie-cta" href="https://heargooddays.github.io/HearGoodDays/#/songs?library=1">聆聽孤蝶的原創作品 →</a></div></section>';
 }
 
 function viewAbout(){
@@ -1249,7 +1251,8 @@ function songCardHTML(s){
     + '<div class="body"><p class="meta">'+esc(songCategory(s.category))+'</p>'
     + '<h3><a href="#/song/'+esc(s.id)+'">'+esc(s.title)+'</a></h3>'
     + '<p class="intent song-lines">'+songLines(s.intent)+'</p>'
-    + '<a class="go" href="#/song/'+esc(s.id)+'" aria-label="看'+esc(s.title)+'創作手記">創作手記 <span aria-hidden="true">→</span></a></div></article>';
+    + '<div class="song-card-links"><a class="go" href="#/song/'+esc(s.id)+'" aria-label="看'+esc(s.title)+'創作手記">創作手記 <span aria-hidden="true">→</span></a>'
+    + '<a class="go" href="https://www.youtube.com/watch?v='+esc(s.youtube)+'" target="_blank" rel="noopener" aria-label="在 YouTube 聆聽'+esc(s.title)+'">YouTube ↗</a></div></div></article>';
 }
 function songFeatureHTML(home){
   var selected=selectedFeature(),s=selected.song; if(!s)return "";
@@ -1268,14 +1271,15 @@ function songFeatureHTML(home){
 // Existing homepage calls songFeatureHTML() with no argument. Keep homepage entry.
 function homeSongFeatureHTML(){return songFeatureHTML(true);}
 var songsState = {sort:"latest",cat:"全部",query:"",shown:12,scroll:0};
-function viewSongs(restore,category){
+function viewSongs(restore,category,library){
   if(!restore) songsState={sort:"latest",cat:"全部",query:"",shown:12,scroll:0};
   if(category&&SONG_CATEGORIES.includes(category))songsState.cat=category;
+  if(library){songsState.library=true;songsState.shown=SONGS.length;}
   var cats=["全部"].concat(SONG_CATEGORIES);
   return '<div class="wrap page-head songs-page-head"><span class="kicker">聽見好日子 · 孤蝶原創</span><h1>好聲音</h1>'
     + '<p class="songs-lead">原創作品 留一點感動<br><span>先聽歌 再讀這首歌怎麼來的</span></p><a class="gudie-read-more" href="#/about?gudie=1">認識創作者 孤蝶 →</a></div>'
     + '<div class="wrap" id="songFeatured"></div>'
-    + '<div class="wrap song-library"><div class="song-library-head"><div><h2>全部作品</h2></div><p class="song-count" id="songCount" aria-live="polite"></p></div>'
+    + '<div class="wrap song-library" id="songLibrary"><div class="song-library-head"><div><h2>全部作品</h2></div><p class="song-count" id="songCount" aria-live="polite"></p></div>'
     + '<div class="chips song-filters" id="songCats" aria-label="作品分類">'
     + cats.map(function(c){var n=c==="全部"?SONGS.length:SONGS.filter(function(s){return s.category===c;}).length;
       return '<button type="button" class="chip'+(c===songsState.cat?' on':'')+'" data-cat="'+esc(c)+'" aria-pressed="'+(c===songsState.cat?'true':'false')+'">'+esc(songCategory(c))+' <span class="chip-count">'+n+'</span></button>';
@@ -1306,7 +1310,7 @@ function bindSongs(){
   }
   function render(){
     stopActiveSong();
-    var matches=filtered(),showFeature=songsState.cat==="全部"&&!songsState.query.trim()&&matches.length>0;
+    var matches=filtered(),showFeature=!songsState.library&&songsState.cat==="全部"&&!songsState.query.trim()&&matches.length>0;
     var current=selectedFeature().song;
     var list=showFeature&&current?matches.filter(function(s){return s.id!==current.id;}):matches;
     var shown=list.slice(0,songsState.shown), remaining=list.length-shown.length;
@@ -1379,7 +1383,7 @@ function route(){
     app.innerHTML=viewEpisode(epId); name="books";
     var ep=published().filter(function(x){return x.id===epId;})[0];
     if(ep) document.title=ep.book+"｜"+ep.title+"｜聽見好日子"; }
-  else if(path==="/songs"){ app.innerHTML=viewSongs(restoreSongs&&!params.cat,params.cat); name="songs"; bindSongs(); document.title="好聲音 原創作品｜聽見好日子"; }
+  else if(path==="/songs"){ app.innerHTML=viewSongs(restoreSongs&&!params.cat&&!params.library,params.cat,params.library==="1"); name="songs"; bindSongs(); document.title="好聲音 原創作品｜聽見好日子"; }
   else if(path.indexOf("/song/")===0){ var songId=path.slice(6);
     app.innerHTML=viewSong(songId); name="songs";
     var song=SONGS.filter(function(x){return x.id===songId;})[0];
@@ -1393,6 +1397,10 @@ function route(){
   lastRoutePath=path;
   watchGudieMotion();
   window.scrollTo({top:restoreSongs&&!params.cat?songsState.scroll:0,behavior:"instant"});
+  if(path==="/songs"&&params.library==="1"){
+    var library=document.getElementById("songLibrary");
+    if(library)requestAnimationFrame(function(){library.scrollIntoView({block:"start",behavior:"auto"});});
+  }
   if(params.gudie){
     var gb=document.getElementById("gudieBrand");
     if(gb)setTimeout(function(){gb.scrollIntoView({behavior:"smooth",block:"start"});},60);
