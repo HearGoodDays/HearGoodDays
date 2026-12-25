@@ -1422,7 +1422,6 @@ function viewSong(id){
     + '<p class="play-hint">原作品 MV <a href="https://www.youtube.com/watch?v='+esc(s.youtube)+'" target="_blank" rel="noopener">前往 YouTube 觀看 →</a></p></section>'
     + '<article class="wrap song-story"><h2>這首歌怎麼來的</h2>'
     + s.story.map(function(p){return '<p>'+p.map(function(l){return '<span>'+esc(l)+'</span>';}).join("")+'</p>';}).join("")+'</article>'
-    + '<section class="wrap song-credit"><h2>原創署名</h2><p>'+s.credit.map(function(l){return '<span>'+esc(l)+'</span>';}).join("")+'</p></section>'
     + '<div class="wrap song-actions"><button type="button" class="btn btn-line" data-copy="'+esc(s.title)+' 聽見好日子好聲音 '+songUrl(s)+'">複製分享連結</button><a class="btn btn-line" href="#/songs">返回好聲音</a></div>'
     + (same.length?'<section class="block wrap"><div class="sec-head"><div><span class="kicker">同主題作品</span><h2>'+esc(songCategory(s.category))+'</h2></div><a class="more" href="#/songs">看全部作品 →</a></div><div class="song-grid">'+same.map(songCardHTML).join("")+'</div></section>':'');
 }
