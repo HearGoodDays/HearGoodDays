@@ -1441,7 +1441,7 @@ function viewSong(id){
     + '<p class="play-hint">原作品 MV <a href="https://www.youtube.com/watch?v='+esc(s.youtube)+'" target="_blank" rel="noopener">前往 YouTube 觀看 →</a></p></section>'
     + '<article class="wrap song-story"><h2>這首歌怎麼來的</h2>'
     + s.story.map(function(p){return '<p>'+p.map(function(l){var t=esc(l); if(l.indexOf('國立中央大學客家學院電子報第473期')>=0){t=t.replace('國立中央大學客家學院電子報第473期','<a href="https://hakka.ncu.edu.tw/Hakka_ePaper/paper/paper473/473-1" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">國立中央大學客家學院電子報第473期</a>');} return '<span>'+t+'</span>';}).join("")+'</p>';}).join("")+'</article>'
-    + '<div class="wrap song-actions"><button type="button" class="btn btn-line" data-copy="🎵 童年往事｜虎尾寮个月光\n\n走過大半輩子\n最想念的 還是那個家\n\n一首客語歌\n唱阿姨的手 阿爸的身影\n也唱那些苦裡帶笑的童年往事\n\n🎧 聽見好日子｜好聲音\n👇 點開聽歌與故事\n'+songUrl(s)+'">複製連結給朋友</button><a class="btn btn-line" href="#/songs">返回好聲音</a></div>'
+    + '<div class="wrap song-actions"><button type="button" class="btn btn-line" data-copy="'+(s.id==='tong-nian-wang-shi'?'🎵 童年往事｜虎尾寮个月光\n\n走過大半輩子\n最想念的 還是那個家\n\n一首客語歌\n唱阿姨的手 阿爸的身影\n也唱那些苦裡帶笑的童年往事\n\n🎧 聽見好日子｜好聲音\n👇 點開聽歌與故事\n':'🎵 '+esc(s.title)+'\n\n'+esc((s.intent||[]).join('\n'))+'\n\n🎧 聽見好日子｜好聲音\n👇 點開聽歌與故事\n')+songUrl(s)+'">複製連結給朋友</button><a class="btn btn-line" href="#/songs">返回好聲音</a></div>'
     + (same.length?'<section class="block wrap"><div class="sec-head"><div><span class="kicker">同主題作品</span><h2>'+esc(songCategory(s.category))+'</h2></div><a class="more" href="#/songs">看全部作品 →</a></div><div class="song-grid">'+same.map(songCardHTML).join("")+'</div></section>':'');
 }
 var lastRoutePath="", gudieObserver=null;
