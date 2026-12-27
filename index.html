@@ -622,8 +622,8 @@ body:has(#otterBox[open]){overflow:hidden}</style></head>
    「今天 留一句」會自動同步（situation 生活情境、tags 搜尋標籤
    也在同一筆資料裡）。cover 是正式影片封面（首頁、好書清單、
    文章頁用）；quoteCover 是深綠金句卡，只出現在「今天 留一句」。
-   status 只有 "published"
-   會出現在網站上；未公開的集數不要把連結與文稿放進來。
+   status "published" 直接顯示；"scheduled" 填 publishAt，
+   公開時間一到自動進首頁、好書與「今天 留一句」，不用再改版。
    ============================================================ */
 /* 對外正式網址（GitHub Pages）。每集固定連結 = SITE_URL + "#/ep/集數"，
    複製後從外部開啟、重新整理都停在同一集。 */
@@ -718,7 +718,11 @@ var EPISODES = [
   },
 {"id": 4, "book": "心態致勝", "author": "卡蘿・杜維克", "category": "心理成長與幸福", "title": "天賦決定上限 真正拉開差距的是心態", "core": "天賦決定上限，努力決定你走到哪裡。", "date": "2026-12-21", "duration": "約 4 分鐘", "cover": "assets/b5b0e661afef5778.webp", "quote": "天賦決定上限 努力決定你走到哪裡", "situation": "失敗就想放棄", "tags": "心態 成長 固定型思維 成長型思維 努力 天賦 人生哲學與智慧", "youtube": "8spkZejNIqw", "intro": ["你不是不行，你只是還沒學會。《心態致勝》談固定型與成長型思維——能力不是天生的上限，而是可以一步一步培養的。"], "status": "published", "coverAlt": "EP.04正式封面", "quoteCover": "assets/b5b0e661afef5778.webp", "quoteCoverAlt": "EP.04今天留一句", "quoteLines": ["天賦決定上限", "努力決定你走到哪裡"], "readLabel": "閱讀全文"},
 {"id": 5, "book": "湖濱散記", "author": "亨利・梭羅", "category": "心理成長與幸福", "title": "努力工作大半輩子 我們究竟得到了什麼", "core": "真正的富有，不只是擁有多少，而是有多少生命，真正屬於自己。", "date": "2026-12-23", "duration": "3 分 59 秒", "cover": "assets/ff8412067a6d1a7c.webp", "quote": "真正的富有 是有多少生命真正屬於自己", "situation": "為了過更好的生活 怎麼反而沒時間好好生活", "tags": "梭羅 湖濱散記 簡單生活 富有 人生哲學與智慧", "youtube": "FiF9FfuG7x8", "intro": ["梭羅在湖邊小屋住了兩年，寫下《湖濱散記》。真正的富有，不只是擁有多少，而是有多少生命，真正屬於自己。"], "status": "published", "coverAlt": "EP.05正式封面", "quoteCover": "assets/ff8412067a6d1a7c.webp", "quoteCoverAlt": "EP.05今天留一句", "quoteLines": ["真正的富有", "是有多少生命真正屬於自己"], "readLabel": "閱讀全文"},
-{"id": 6, "book": "我可能錯了", "author": "比約恩・納提科・林德布勞等", "category": "家庭關係", "title": "道理講贏了 家裡怎麼安靜了", "core": "家裡最安靜的那一刻，往往是你剛把道理講贏的時候。", "date": "2026-12-25", "duration": "3 分 17 秒", "cover": "assets/dba5cea6d956948a.webp", "quote": "我可能錯了", "situation": "道理講贏了 家裡怎麼安靜了", "tags": "我可能錯了 家庭 溝通 放下 人生哲學與智慧", "youtube": "NGBHOkLpIQE", "intro": ["家裡最安靜的那一刻，往往是你剛把道理講贏的時候。當我們總覺得自己是對的，為什麼最親近的人，反而離我們越來越遠？"], "status": "published", "coverAlt": "EP.06正式封面", "quoteCover": "assets/dba5cea6d956948a.webp", "quoteCoverAlt": "EP.06今天留一句", "quoteLines": ["我可能錯了"], "readLabel": "閱讀全文"}
+{"id": 6, "book": "我可能錯了", "author": "比約恩・納提科・林德布勞等", "category": "家庭關係", "title": "道理講贏了 家裡怎麼安靜了", "core": "家裡最安靜的那一刻，往往是你剛把道理講贏的時候。", "date": "2026-12-25", "duration": "3 分 17 秒", "cover": "assets/dba5cea6d956948a.webp", "quote": "我可能錯了", "situation": "道理講贏了 家裡怎麼安靜了", "tags": "我可能錯了 家庭 溝通 放下 人生哲學與智慧", "youtube": "NGBHOkLpIQE", "intro": ["家裡最安靜的那一刻，往往是你剛把道理講贏的時候。當我們總覺得自己是對的，為什麼最親近的人，反而離我們越來越遠？"], "status": "published", "coverAlt": "EP.06正式封面", "quoteCover": "assets/dba5cea6d956948a.webp", "quoteCoverAlt": "EP.06今天留一句", "quoteLines": ["我可能錯了"], "readLabel": "閱讀全文"},
+{"id": 7, "book": "人生的五種財富", "author": "薩希・布魯姆", "category": "心理成長與幸福", "title": "把時間花在值得的人身上", "core": "財富不只有金錢 把時間花在值得的人身上", "date": "2026-12-28", "publishAt": "2026-12-28T07:30:00+08:00", "duration": "約 4 分鐘", "cover": "assets/b10940465d51b976.webp", "quote": "把時間花在值得的人身上", "situation": "忙到沒時間陪重要的人", "tags": "時間 財富 人生 關係 陪伴 人生哲學與智慧", "youtube": "nU22yJGDMFU", "intro": ["財富不只有金錢。這一集從《人生的五種財富》出發，看看時間該花在哪些值得的人身上。"], "status": "scheduled", "coverAlt": "EP.07預告情境圖 兩位長者愉快交談", "quoteCover": "assets/b10940465d51b976.webp", "quoteCoverAlt": "EP.07今天留一句", "quoteLines": ["把時間花在", "值得的人身上"], "readLabel": "閱讀全文"},
+{"id": 8, "book": "被討厭的勇氣", "author": "岸見一郎、古賀史健", "category": "心理成長與幸福", "title": "你的煩惱 大多不是你的", "core": "你的煩惱 大多不是你的", "date": "2026-12-30", "publishAt": "2026-12-30T07:30:00+08:00", "duration": "約 4 分鐘", "cover": "assets/231af76acddbc14d.jpg", "quote": "你的煩惱 大多不是你的", "situation": "太在意別人的眼光", "tags": "阿德勒 課題分離 煩惱 人際關係 勇氣 人生哲學與智慧", "youtube": "k4-2AgAv-mc", "intro": ["很多煩惱，來自太在意別人的眼光。這一集聽《被討厭的勇氣》，練習把別人的課題還給別人。"], "status": "scheduled", "coverAlt": "EP.08預告情境圖 窗邊茶與閱讀", "quoteCover": "assets/231af76acddbc14d.jpg", "quoteCoverAlt": "EP.08今天留一句", "quoteLines": ["你的煩惱", "大多不是你的"], "readLabel": "閱讀全文"},
+{"id": 9, "book": "感官覺醒", "author": "", "category": "身心健康", "title": "你喝的咖啡 是什麼味道", "core": "你喝的咖啡 是什麼味道", "date": "2027-01-01", "publishAt": "2027-01-01T07:30:00+08:00", "duration": "約 4 分鐘", "cover": "assets/5bb31a6fe7be538d.webp", "quote": "你喝的咖啡 是什麼味道", "situation": "日子過得沒感覺", "tags": "正念 感官 當下 咖啡 覺察 人生哲學與智慧", "youtube": "8oGIFymHv6c", "intro": ["每天喝咖啡，你真的嚐到味道嗎？這一集聽《感官覺醒》，把注意力帶回當下的感官。"], "status": "scheduled", "coverAlt": "EP.09預告情境圖 林中步道與晨光", "quoteCover": "assets/5bb31a6fe7be538d.webp", "quoteCoverAlt": "EP.09今天留一句", "quoteLines": ["你喝的咖啡", "是什麼味道"], "readLabel": "閱讀全文"}
+
 
 ];
 
@@ -731,7 +735,11 @@ var EPISODES = [
    首頁只顯示最近一集；公開時間一到，自動換成下一集預告並轉入
    「最新一集」；沒有未來的排程時，預告區自動隱藏。完整資料加進
    上面的 EPISODES 後，最新一集自動改顯示正式封面、影片與文章入口。 */
-var UPCOMING = []
+var UPCOMING = [
+  {id:7, book:"人生的五種財富", author:"薩希・布魯姆", question:"把時間花在值得的人身上", intro:"財富不只有金錢。這一集從《人生的五種財富》出發，看看時間該花在哪些值得的人身上。", publishAt:"2026-12-28T07:30:00+08:00", img:"assets/b10940465d51b976.webp", imgAlt:"兩位長者在餐桌前愉快交談", previewVideo:"BRiVpdT4V4k"},
+  {id:8, book:"被討厭的勇氣", author:"岸見一郎、古賀史健", question:"你的煩惱 大多不是你的", intro:"很多煩惱，來自太在意別人的眼光。這一集聽《被討厭的勇氣》，練習把別人的課題還給別人。", publishAt:"2026-12-30T07:30:00+08:00", img:"assets/231af76acddbc14d.jpg", imgAlt:"窗邊茶與閱讀的生活意象"},
+  {id:9, book:"感官覺醒", question:"你喝的咖啡 是什麼味道", intro:"每天喝咖啡，你真的嚐到味道嗎？這一集聽《感官覺醒》，把注意力帶回當下的感官。", publishAt:"2027-01-01T07:30:00+08:00", img:"assets/5bb31a6fe7be538d.webp", imgAlt:"林中步道與晨光"}
+]
 
 var CATEGORY_ART = {
   "身心健康":       {img:"assets/5bb31a6fe7be538d.webp", alt:"林中步道與晨光", line:"讓身體與大腦，都有機會好好休息。"},
@@ -739,7 +747,8 @@ var CATEGORY_ART = {
   "家庭關係":       {img:"assets/b10940465d51b976.webp", alt:"兩位長者愉快交談", line:"最親的人，更值得好好相處。"}
 };
 
-function published(){ return EPISODES.filter(function(e){return e.status==="published";}); }
+function published(){ var now=Date.now(); return EPISODES.filter(function(e){
+  return e.status==="published" || (e.status==="scheduled" && e.publishAt && new Date(e.publishAt).getTime()<=now); }); }
 function esc(s){ return String(s).replace(/[&<>"']/g,function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function fmtDate(d){ var p=d.split("-"); return p[0]+" 年 "+(+p[1])+" 月 "+(+p[2])+" 日"; }
@@ -989,7 +998,7 @@ function viewEpisode(id){
   +   '<p class="play-hint">頁面內播放不順利時，<a href="https://youtu.be/'+e.youtube+'" target="_blank" rel="noopener">到 YouTube 觀看這一集</a>。</p></div>'
   +   '<div><p class="meta"><span class="seg">'+epNo(e)+'</span> · <span class="seg">'+esc(e.category)+'</span> · <span class="seg">'+fmtDate(e.date)+'</span> · <span class="seg">'+esc(e.duration)+'</span></p>'
   +   '<h1>'+esc(e.book)+'</h1>'
-  +   '<p class="author">'+esc(e.author)+' 著 · '+esc(e.title)+'</p>'
+  +   '<p class="author">'+(e.author?esc(e.author)+' 著 · ':'')+esc(e.title)+'</p>'
   +   '<p class="core">'+esc(e.core)+'</p>'
   +   (e.situation?'<p class="sit" style="font-size:16px;font-weight:700;color:var(--link);margin:-14px 0 20px">'+esc(e.situation)+'</p>':'')
   +   '<div class="ep-actions"><a class="btn btn-gold" href="#article" data-scroll="article">'+esc(e.readLabel||"閱讀文章")+'</a>'
