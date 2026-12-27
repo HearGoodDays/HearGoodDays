@@ -1004,7 +1004,7 @@ function viewEpisode(id){
   +   '<p class="core">'+esc(e.core)+'</p>'
   +   (e.situation?'<p class="sit" style="font-size:16px;font-weight:700;color:var(--link);margin:-14px 0 20px">'+esc(e.situation)+'</p>':'')
   +   '<div class="ep-actions"><a class="btn btn-gold" href="#article" data-scroll="article">'+esc(e.readLabel||"閱讀文章")+'</a>'
-  +   '<button class="btn btn-line" data-copy="'+esc(e.book)+'｜'+esc(e.title)+'｜聽見好日子 '+epUrl(e)+'">複製連結</button></div>'
+  +   '<button class="btn btn-line" data-copy="📖 '+esc(e.book)+'\n\n'+esc(e.core)+'\n\n'+esc(e.title)+'\n\n🎧 聽見好日子｜聽一本好書 把日子過好\n👇 點開聽這一集\n'+epUrl(e)+'">複製連結給朋友</button></div>'
   +   '<details class="listen" open><summary>在各平台收聽與追蹤</summary>'
   +   '<div class="listen-row">'+listen+'</div></details>'
   +   '</div></div>'
