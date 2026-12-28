@@ -611,6 +611,10 @@ body:has(#otterBox[open]){overflow:hidden}</style></head>
           <a href="#/">首頁</a><a href="#/books">好書</a><a href="#/songs">好聲音</a><a href="#/quotes">今天 留一句</a><a href="#/about">關於我們</a>
         </nav>
         <div class="plats" id="footPlats"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <a class="btn btn-green" id="ytCommentBtn" href="https://www.youtube.com/watch?v=nU22yJGDMFU" target="_blank" rel="noopener">到YouTube留言</a>
+          <a class="btn btn-line" href="https://m.me/1557991127389450" target="_blank" rel="noopener">私訊粉專</a>
+        </div>
       </div>
     </div>
     <p class="copy">聽見好日子 每天幾分鐘 讓生活更美好</p>
@@ -1570,6 +1574,15 @@ document.addEventListener("click",function(ev){
 document.getElementById("footPlats").innerHTML=PLATFORMS.map(function(p){
   return '<a href="'+p.url+'" target="_blank" rel="noopener">'+esc(p.name)+'</a>';
 }).join("");
+
+/* 回信按鈕：到YouTube留言自動指向最新已公開一集，換集不用改版 */
+(function(){
+  var eps=published().slice().sort(function(a,b){return b.id-a.id;});
+  var btn=document.getElementById("ytCommentBtn");
+  if(btn && eps.length && eps[0].youtube){
+    btn.href="https://www.youtube.com/watch?v="+eps[0].youtube;
+  }
+})();
 
 document.addEventListener("click",function(e){
  if(!e.target.closest("[data-otter]"))return;
